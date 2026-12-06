@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-bg{
+  background-image: linear-gradient(rgba(0,0,0,0.7 ), rgba(0,0,0,0.1)),url("hero.png");
+}
