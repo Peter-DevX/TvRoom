@@ -29,5 +29,4 @@ app.use("/api/v1/search", protectRoute, searchRoutes)
 app.listen(3000, () => {
     console.log("Backend server is running on port"+PORT);
     connectDB()
-    
 })

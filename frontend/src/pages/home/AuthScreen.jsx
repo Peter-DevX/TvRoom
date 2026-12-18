@@ -1,11 +1,18 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react"
 import {ChevronRight} from "lucide-react"
 
 
 
+
 const AuthScreen = () => {
-    const [email, setEmail] = useState("")
+    const [email, setEmail] = useState("");
+    const navigate = useNavigate();
+
+    const handleFormSubmit=(e) => {
+        e.preventDefault();
+        navigate("/signup?email=" + email )
+    } 
 
   return (
     <div className="hero-bg relative">
@@ -23,15 +30,14 @@ const AuthScreen = () => {
 <h1 className="text-4xl md:text-6xl font-bold mb-4">Unlimited movies, TV shows, and more</h1>
 <p className="text-lg mb-4">Watch anywhere, Cancel anytime</p>
 <p className="mb-4">Ready to watch? Enter your email to create or restart your membership.</p>
-    <form className="flex flex-col md:flex-row gap-4 w-1/2">
+    <form className="flex flex-col md:flex-row gap-4 w-1/2" onSubmit={handleFormSubmit}>
         <input className="p-2 rounded flex-1 border border-gray-700 bg-black/80" placeholder="Email address" type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)}/>
         {/* <button className="bg-red-600 p-2 rounded">Get started</button> */}
-        <Link to={"/login"}>
+        
         <button className="bg-red-600 text-xl lg:text-2xl px-2 lg:px-6 py-1 md:py-2 rounded flex justify-center items-center">
             Get Started
             <ChevronRight className="size-8 md:size-10"/>
         </button>
-        </Link>
     </form>
     </div>
 

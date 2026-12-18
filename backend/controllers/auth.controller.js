@@ -43,9 +43,13 @@
 
        generateTokenAndSetCookie(newUser._id,res);
             await newUser.save();
-            return res.status(201).json({ success: true, user:{
+
+            return res.status(201).json({ success: true, 
+                user:{
             ...newUser._doc,
             password: ""}})
+
+
 
         
 
@@ -94,6 +98,15 @@ export const logout = async (req, res) => {
     } catch (error) {
         console.log("Error in logout controller", error.message);
         res.status(500).json({ success: false, messge: "Internal server error"})
+    }
+}
+
+export const authCheck = async (req, res) => {
+    try {
+        res.status(200).json({ success: true, user: req.user })
+    } catch (error) {
+        console.log("Errror in authCheck controller", error.message);
+        res.status(500).json({ success: false, message: "Internal server error"})
     }
 }
 
